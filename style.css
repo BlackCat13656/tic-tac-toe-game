@@ -19,16 +19,16 @@ body {
   width: 600px;
   height: 600px;
   background-color: rgb(201, 201, 201);
-}
-
-.container > div {
-  background-color: lightgray;
+  border: 5px dashed rgb(255, 243, 220);
 }
 
 button {
   width: 100%;
   height: 100%;
   border: none;
+  background-color: floralwhite;
+  font-size: 25px;
+  cursor: pointer;
 }
 
 button:hover {

@@ -22,16 +22,38 @@ const getPlayers = () => {
 // generate game board
 const generateBoard = (board) => {
   board.forEach((item, index) => {
-    const div = document.createElement("div");
-    div.innerHTML = `<button class="button" data-id="${index}"></button>`;
-    container.appendChild(div);
+    const button = document.createElement("button");
+    button.dataset.id = `${index}`;
+    button.addEventListener("click", (e) => {
+      console.log(e.target);
+    });
+    container.appendChild(button);
   });
 };
 
-function playRound(players, board) {
+const playGame = (players, board) => {
+  getPlayers();
   generateBoard(board.grid);
+
   const { player1, player2 } = players();
+  let activePlayer;
   let turn = 1;
+
+  activePlayer = player1;
+
+  if (turn === 10) {
+    return;
+  } else {
+    // activePlayer selects space in grid in UI
+    // check if space is available in gridArray[index]
+    // if(gridArray[index] !== "") return
+    //  else populate gridArray[index] in UI with activePlayer marker
+    // end activePlayer turn
+    // switch the active player
+    // turn ++
+  }
+
+  ////////////////// CODE TO GET REFACTORED //////////////////////////////
 
   // check turn
   //if turn === 10; return
@@ -53,11 +75,11 @@ function playRound(players, board) {
   // end player2 turn ---player2 === inactivePlayer
   // end turn
   // turn ++
+};
 
-  //REFACTOR PSEUDOCODE
-}
+// event listeners
 
-playRound(getPlayers, gameBoard);
+playGame(getPlayers, gameBoard);
 
 //  O  O  O
 //  0  0  0
@@ -67,5 +89,3 @@ playRound(getPlayers, gameBoard);
 // (0, 3, 6 - 1, 4, 7 - 2, 5, 8); columns
 // (0, 1, 2 - 3, 4, 5 - 6, 7, 8); rows
 // (0, 4, 8 - 2, 4, 6); diagonals
-
-getPlayers();
