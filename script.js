@@ -1,41 +1,60 @@
 const container = document.querySelector(".container");
+
 const gameBoard = (() => {
   return {
     grid: ["", "", "", "", "", "", "", "", ""],
   };
 })();
 
-const getPlayers = () => {
-  const player = (name, marker) => {
-    return { name, marker };
-  };
+// player factory
+const player = (name, marker) => {
+  return { name, marker };
+};
 
+// generate player with a name and a marker
+const getPlayers = () => {
   const markers = ["X", "O"];
   const player1 = player("Player 1", "X");
   const player2 = player("Player 2", "O");
   return { player1, player2 };
 };
 
-function playRound(players, board) {
-  const { player1, player2 } = players();
-  const gridArray = board.grid;
-
-  gridArray.forEach((item, index) => {
+// generate game board
+const generateBoard = (board) => {
+  board.forEach((item, index) => {
     const div = document.createElement("div");
-    div.innerHTML = `<button class="button" data-id="${index}">Space #${index}</button>`;
+    div.innerHTML = `<button class="button" data-id="${index}"></button>`;
     container.appendChild(div);
   });
+};
 
+function playRound(players, board) {
+  generateBoard(board.grid);
+  const { player1, player2 } = players();
   let turn = 1;
-  let p1Index;
-  let p2Index;
 
-  // player 1 selects space
-  // first thing to do is check if space is available so this is a check
-  // if space is available to play, index number of gridArray is asigned to p1Index
-  // else do nothing on UI till player 1 selects a valid space
+  // check turn
+  //if turn === 10; return
+  // else
+  //player 1 === active player
+  // player 1 selects space in grid in UI
+  // check if space is available in gridArray[index]
+  // if(gridArray[index] !== "") return
+  //  else populate gridArray[index] in UI with player1 marker
+  // end player1 turn ---player1 === inactivePlayer
+  // turn ++
+  // if turn === 10; return
+  // else
+  // player 2 === active player
+  // player 2 selects space in grid in UI
+  // check if space is available in gridArray[index]
+  // if(gridArray[index] !== "") return
+  //  else populate gridArray[index] in UI with player2 marker
+  // end player2 turn ---player2 === inactivePlayer
+  // end turn
+  // turn ++
 
-  console.log(gridArray);
+  //REFACTOR PSEUDOCODE
 }
 
 playRound(getPlayers, gameBoard);
