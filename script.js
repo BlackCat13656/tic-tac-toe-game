@@ -19,12 +19,34 @@ const getPlayers = () => {
   return { player1, player2 };
 };
 
-// generate game board
+// generate game board  ---- State
 const generateBoard = (board, players) => {
   const { player1, player2 } = players();
   const boardGrid = board.grid;
   let activePlayer = player1;
   let turn = 1;
+  const reactions = [
+    "Nice move!!!",
+    "Wow, you didn't see that coming!",
+    "Great choice!",
+    "Smart move!",
+    "Boom! Right there!",
+    "Oh, that's clever!",
+    "Whoa, bold move!",
+    "Now that's a good one!",
+    "Did you see that coming?",
+    "Perfect spot!",
+    "Impressive!",
+    "That was sneaky!",
+    "Well played!",
+    "Ooh, risky move!",
+    "The crowd goes wild!",
+    "You got game!",
+    "Wow, nice one!",
+    "Brilliant!",
+    "That's how it's done!",
+    "Oh no, what a move!",
+  ];
 
   board.grid.forEach((item, index) => {
     const button = document.createElement("button");
@@ -33,7 +55,28 @@ const generateBoard = (board, players) => {
       if (boardGrid[e.target.dataset.id] === "") {
         boardGrid[e.target.dataset.id] = activePlayer.marker;
         button.innerText = activePlayer.marker;
+
+        if (activePlayer === player1) {
+          activePlayer = player2;
+        } else {
+          activePlayer = player1;
+        }
+      } else {
+        return;
       }
+
+      if (turn === 9) {
+        // CHECK FOR WINNIG POSITIONS
+        // All posible winning positions
+        // (0, 3, 6 - 1, 4, 7 - 2, 5, 8); columns
+        // (0, 1, 2 - 3, 4, 5 - 6, 7, 8); rows
+        // (0, 4, 8 - 2, 4, 6); diagonals
+        //  O  O  O
+        //  0  0  0
+        //  0  0  0
+      }
+      ++turn;
+      console.log(boardGrid);
     });
     container.appendChild(button);
   });
@@ -41,25 +84,8 @@ const generateBoard = (board, players) => {
 
 const playGame = (players, board) => {
   generateBoard(board, players);
-
-  // activePlayer selects space in grid in UI
-  // check if space is available in gridArray[index]
-  // if(gridArray[index] !== "") return
-  //  else populate gridArray[index] in UI with activePlayer marker
-  // end activePlayer turn
-  // switch the active player
-  // turn ++
 };
 
 // event listeners
 
 playGame(getPlayers, gameBoard);
-
-//  O  O  O
-//  0  0  0
-//  0  0  0
-
-// All posible winning positions
-// (0, 3, 6 - 1, 4, 7 - 2, 5, 8); columns
-// (0, 1, 2 - 3, 4, 5 - 6, 7, 8); rows
-// (0, 4, 8 - 2, 4, 6); diagonals

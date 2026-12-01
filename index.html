@@ -7,11 +7,25 @@
       name="description"
       content="A two-player Tic Tac Toe game built with vanilla JavaScript, HTML, and CSS."
     />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
     <title>Tic Tac Toe Game</title>
   </head>
   <body>
+    <h1>The Game of<br /><span>Tic-Tac-Toe</span></h1>
     <div class="container"></div>
+    <div class="game-display">
+      <p class="player-turn display-item">Player's 1 Turn</p>
+      <p class="messages display-item">Reaction message to be displayed here</p>
+      <div class="restart-btn display-item">Restart Game</div>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
