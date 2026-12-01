@@ -25,6 +25,7 @@ const generateBoard = (board, players) => {
   const boardGrid = board.grid;
   let activePlayer = player1;
   let turn = 1;
+  let winner;
   const reactions = [
     "Nice move!!!",
     "Wow, you didn't see that coming!",
@@ -65,15 +66,17 @@ const generateBoard = (board, players) => {
         return;
       }
 
+      // CHECK FOR WINNIG POSITIONS
+      // All posible winning positions
+      // (0, 3, 6 - 1, 4, 7 - 2, 5, 8); columns
+      // (0, 1, 2 - 3, 4, 5 - 6, 7, 8); rows
+      // (0, 4, 8 - 2, 4, 6); diagonals
+      //  O  O  O
+      //  0  0  0
+      //  0  0  0
+
       if (turn === 9) {
-        // CHECK FOR WINNIG POSITIONS
-        // All posible winning positions
-        // (0, 3, 6 - 1, 4, 7 - 2, 5, 8); columns
-        // (0, 1, 2 - 3, 4, 5 - 6, 7, 8); rows
-        // (0, 4, 8 - 2, 4, 6); diagonals
-        //  O  O  O
-        //  0  0  0
-        //  0  0  0
+        // CHECK FOR TIES
       }
       ++turn;
       console.log(boardGrid);
