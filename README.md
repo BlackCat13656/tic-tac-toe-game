@@ -1,43 +1,86 @@
 # Tic Tac Toe Game
 
-A two-player Tic Tac Toe game built with vanilla JavaScript, HTML, and CSS.
+A two-player Tic Tac Toe game built with vanilla JavaScript, HTML, and CSS. Players take turns placing their markers on a 3×3 board. The first player to get three markers in a row wins!
 
-> **Status: In progress.** The game is not finished yet.
+**Status: Completed**
 
-## Progress
+## Live Demo
 
-- [x] Project setup (HTML, CSS, JavaScript files)
-- [x] Player factory function
-- [x] Player name and X or O choice
-- [x] Computer picks a random marker
-- [ ] Game board (module pattern)
-- [ ] Place markers on the board
-- [ ] Check for a winner or a tie
-- [ ] Show the board on the page (DOM)
-- [ ] Restart buttons
-- [ ] Styling
+[Play Tic Tac Toe](https://blackcat13656.github.io/tic-tac-toe-game/)
 
-## How to Play (coming soon)
+## Screenshot
 
-1. Open the game in your browser.
-2. Type your name and choose X or O.
-3. Take turns placing your marker on the board.
-4. The first player with 3 in a row wins.
+![Tic Tac Toe Game Screenshot](img/game-screenshot.png)
+
+## Features
+
+- Two-player gameplay.
+- Player 1 uses X and Player 2 uses O.
+- Alternating player turns.
+- Automatic winner detection.
+- Tie detection.
+- Random reactions after each move.
+- Displays the current player's turn and game results.
+- Prevents additional moves after the game ends.
+- Restart button to start a new game.
 
 ## Built With
 
-- HTML
-- CSS
-- JavaScript (module pattern and factory functions)
+- HTML5
+- CSS3
+- JavaScript (Vanilla JavaScript)
+  - Factory functions
+  - Closures
+  - Module pattern
+  - Array methods
+  - DOM manipulation
+  - Event listeners
 
-## Run It Yourself
+## Getting Started
 
-1. Clone the project:
-   `git clone git@github.com:BlackCat13656/tic-tac-toe-game.git`
-2. Open `index.html` in your browser.
+To run the project locally:
+
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:BlackCat13656/tic-tac-toe-game.git
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd tic-tac-toe-game
+   ```
+
+3. Open `index.html` in your browser.
+
+## Project Structure
+
+```text
+tic-tac-toe-game/
+├── img/
+│   └── game-screenshot.png
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+## What I Learned
+
+Through this project, I practiced:
+
+- Organizing JavaScript code using factory functions and the module pattern.
+- Managing game state and player turns.
+- Working with arrays and array methods.
+- Handling DOM manipulation and event listeners.
+- Implementing game logic, including winner and tie detection.
+- Separating game logic from DOM-related functionality.
 
 ## Credit
 
-Built as part of The Odin Project curriculum.
+Built as part of [The Odin Project](https://www.theodinproject.com/) curriculum.
 
-Made by Ekan Essien-Udoedi.
+**Created by Ekan Essien-Udoedi**
+
+[GitHub Profile](https://github.com/BlackCat13656) · [Project Repository](https://github.com/BlackCat13656/tic-tac-toe-game)
